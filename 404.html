@@ -5,11 +5,15 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 - Nenalezeno</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23161d29'/><text x='50' y='68' font-family='sans-serif' font-size='52' font-weight='bold' fill='%23e4f0ff' text-anchor='middle'>RL</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23161d29'/%3E%3Ctext x='50' y='68' font-family='sans-serif' font-size='52' font-weight='bold' fill='%23e4f0ff' text-anchor='middle'%3ERL%3C/text%3E%3C/svg%3E">
     <script>
         (function() {
-            const saved = localStorage.getItem('preferredLang');
-            const browserEn = !saved && navigator.language && !navigator.language.startsWith('cs') && !navigator.language.startsWith('sk');
+            let saved = null;
+            try {
+                saved = localStorage.getItem('preferredLang');
+            } catch {}
+            const navLang = (navigator.language || '').toLowerCase();
+            const browserEn = !saved && navLang && !navLang.startsWith('cs') && !navLang.startsWith('sk');
             if (saved === 'en' || browserEn) {
                 const html = document.documentElement;
                 html.classList.add('lang-en-active');
@@ -22,8 +26,10 @@
     <script src="/script.js" defer></script>
 </head>
 <body>
-    <div class="lang-switcher">
-        <button class="lang-btn" id="langToggleBtn" aria-label="Přepnout jazyk / Switch language">EN</button>
+    <div class="top-bar">
+        <div class="lang-switcher">
+            <button type="button" class="lang-btn" id="langToggleBtn" aria-label="Přepnout jazyk / Switch language">EN</button>
+        </div>
     </div>
 
     <main class="error-container">
@@ -39,7 +45,7 @@
             <span class="lang-en">The page you are looking for doesn't exist or has been moved.</span>
         </p>
 
-        <a href="/" class="btn btn-primary">
+        <a href="/" class="btn btn-secondary">
             <span class="lang-cs">Zpět na domovskou stránku</span>
             <span class="lang-en">Back to homepage</span>
         </a>
