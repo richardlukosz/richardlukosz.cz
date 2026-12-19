@@ -182,12 +182,19 @@ html.lang-en-active .lang-cs { display: none; }
 .project-actions .btn {
     padding: 12px 24px;
     font-size: 1.05rem;
+    gap: 8px;
 }
 
 .btn-icon {
     fill: var(--text-dark);
     width: 24px;
     height: 24px;
+    flex-shrink: 0;
+}
+
+.btn-external-icon {
+    width: 17px;
+    height: 17px;
     flex-shrink: 0;
 }
 
@@ -616,6 +623,12 @@ body.modal-open {
 .pdf-modal-btn {
     padding: 8px 14px;
     font-size: 0.92rem;
+    gap: 7px;
+}
+
+.pdf-modal-btn .btn-external-icon {
+    width: 15px;
+    height: 15px;
 }
 
 .pdf-modal-close {
