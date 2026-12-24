@@ -101,7 +101,7 @@
         return Promise.resolve(fallbackCopy(text));
     }
 
-    function setupContactReveal({ btnId, revealId, textId, copyBtnId, encoded, linkPrefix = '' }) {
+    function setupContactReveal({ btnId, revealId, textId, copyBtnId, encoded }) {
         const btn = document.getElementById(btnId);
         const reveal = document.getElementById(revealId);
         const textEl = document.getElementById(textId);
@@ -112,27 +112,13 @@
         let copyTimeout;
         const decode = () => encoded.map(code => String.fromCharCode(code - 5)).join('');
 
-        function syncMobileLink() {
-            if (!linkPrefix || reveal.hidden) return;
-            if (mobileQuery.matches) {
-                textEl.href = linkPrefix + decode().replace(/\s+/g, '');
-            } else {
-                textEl.removeAttribute('href');
-            }
-        }
-
         btn.addEventListener('click', () => {
             textEl.textContent = decode();
             btn.hidden = true;
             btn.setAttribute('aria-expanded', 'true');
             reveal.hidden = false;
-            syncMobileLink();
             copyBtn.focus();
         });
-
-        if (linkPrefix) {
-            mobileQuery.addEventListener('change', syncMobileLink);
-        }
 
         copyBtn.addEventListener('click', () => {
             copyToClipboard(decode()).then((copied) => {
@@ -154,15 +140,6 @@
         textId: 'emailText',
         copyBtnId: 'emailCopyBtn',
         encoded: [114, 102, 110, 113, 69, 119, 110, 104, 109, 102, 119, 105, 113, 122, 112, 116, 120, 127, 51, 104, 127]
-    });
-
-    setupContactReveal({
-        btnId: 'phoneBtn',
-        revealId: 'phoneReveal',
-        textId: 'phoneText',
-        copyBtnId: 'phoneCopyBtn',
-        encoded: [48, 57, 55, 53, 37, 60, 56, 53, 37, 55, 60, 57, 37, 57, 57, 53],
-        linkPrefix: 'tel:'
     });
 
     function setupPdfModal() {

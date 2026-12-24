@@ -255,16 +255,6 @@ html.lang-en-active .lang-cs { display: none; }
     word-break: break-all;
 }
 
-.contact-link {
-    color: inherit;
-    text-decoration: none;
-}
-
-.contact-link[href] {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
 .contact-copy-btn {
     display: inline-flex;
     align-items: center;
@@ -472,7 +462,7 @@ html.lang-en-active .lang-cs { display: none; }
     box-shadow: 0 0 0 4px var(--text-dark);
 }
 
-.btn:focus-visible, .menu-link:focus-visible, .contact-trigger:focus-visible, .contact-copy-btn:focus-visible, .contact-link:focus-visible, .pdf-modal-close:focus-visible {
+.btn:focus-visible, .menu-link:focus-visible, .contact-trigger:focus-visible, .contact-copy-btn:focus-visible, .pdf-modal-close:focus-visible {
     outline: 4px solid var(--text-dark);
     outline-offset: 4px;
 }
